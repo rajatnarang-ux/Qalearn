@@ -1,12 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="Failed suite [QALearnSuite]" guice-stage="DEVELOPMENT">
-  <parameter name="browser" value="chrome"/>
-  <parameter name="url" value="https://opensource-demo.orangehrmlive.com/web/index.php/auth/login"/>
+<suite thread-count="3" parallel="tests" name="Failed suite [QALearnSuite]" guice-stage="DEVELOPMENT">
   <listeners>
     <listener class-name="listeners.TestListener"/>
   </listeners>
-  <test thread-count="5" name="Login Test(failed)">
+  <test thread-count="3" parallel="tests" name="Registration Test(failed)">
+    <parameter name="browser" value="edge"/>
+    <parameter name="url" value="https://automationexercise.com/login"/>
+    <classes>
+      <class name="tests.RegistrationTest">
+        <methods>
+          <include name="setup"/>
+          <include name="tearDown"/>
+          <include name="verifyRegistration"/>
+        </methods>
+      </class> <!-- tests.RegistrationTest -->
+    </classes>
+  </test> <!-- Registration Test(failed) -->
+  <test thread-count="3" parallel="tests" name="Login Test(failed)">
+    <parameter name="browser" value="chrome"/>
+    <parameter name="url" value="https://opensource-demo.orangehrmlive.com/web/index.php/auth/login"/>
     <classes>
       <class name="tests.LoginTest">
         <methods>
@@ -17,7 +30,9 @@
       </class> <!-- tests.LoginTest -->
     </classes>
   </test> <!-- Login Test(failed) -->
-  <test thread-count="5" name="Retry Test(failed)">
+  <test thread-count="3" parallel="tests" name="Retry Test(failed)">
+    <parameter name="browser" value="chrome"/>
+    <parameter name="url" value="https://opensource-demo.orangehrmlive.com/web/index.php/auth/login"/>
     <classes>
       <class name="tests.LoginRetryTest">
         <methods>

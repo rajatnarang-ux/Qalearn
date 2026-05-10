@@ -1,6 +1,10 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 
-<suite name="QALearnSuite">
+<suite name="QALearnSuite"
+parallel="tests"
+thread-count="3">
+
+    <!-- LISTENER -->
 
     <listeners>
 
@@ -8,17 +12,15 @@
 
     </listeners>
 
-    <!-- COMMON PARAMETERS -->
-
-    <parameter name="browser"
-    value="chrome"/>
-
-    <parameter name="url"
-    value="https://opensource-demo.orangehrmlive.com/web/index.php/auth/login"/>
-
     <!-- LOGIN TEST -->
 
     <test name="Login Test">
+
+        <parameter name="browser"
+        value="chrome"/>
+
+        <parameter name="url"
+        value="https://opensource-demo.orangehrmlive.com/web/index.php/auth/login"/>
 
         <classes>
 
@@ -32,6 +34,12 @@
 
     <test name="Registration Test">
 
+        <parameter name="browser"
+        value="edge"/>
+
+        <parameter name="url"
+        value="https://automationexercise.com/login"/>
+
         <classes>
 
             <class name="tests.RegistrationTest"/>
@@ -43,6 +51,12 @@
     <!-- RETRY TEST -->
 
     <test name="Retry Test">
+
+        <parameter name="browser"
+        value="chrome"/>
+
+        <parameter name="url"
+        value="https://opensource-demo.orangehrmlive.com/web/index.php/auth/login"/>
 
         <classes>
 
